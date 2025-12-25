@@ -1,3 +1,3 @@
 ## Radio Muito Mais Música
 
-### Web Player feito para o Discourse no formato de componente.
+# Web Player feito para o Discourse no formato de componente.;
