@@ -51,7 +51,7 @@ export default apiInitializer("0.8", (api) => {
       
       // Lista de faixas
       this.tracks = [
-        "TOCANDO",
+        "Tocando",
       ];
       
       playerInstance = this;
