@@ -24,7 +24,7 @@ export default apiInitializer("0.8", (api) => {
       this.isPlaying = false;
       this.isLoading = false;
       this.volume = 0.7;
-      this.currentTrack = "Rádio MMM";
+      this.currentTrack = "AO VIVO";
       
       // Armazenar referências aos handlers para remoção posterior
       this.playHandler = () => this.togglePlay();
