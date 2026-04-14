@@ -1,0 +1,10 @@
+# IDE & OS
+.vscode/
+.DS_Store
+Thumbs.db
+
+# Logs
+*.log
+
+# Codebase
+CODEBASE.md
