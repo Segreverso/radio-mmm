@@ -2,17 +2,22 @@ import { apiInitializer } from "discourse/lib/api";
 
 export default apiInitializer("0.8", (api) => {
   
-  // Adiciona CSS apenas se não existir
+  const currentUser = api.getCurrentUser();
+  
+  // Se não houver usuário (visitante), encerra a execução
+  if (!currentUser) {
+    return;
+  }
+  
   if (!document.querySelector('style[data-rmmm-player]')) {
     const style = document.createElement('style');
     style.setAttribute('data-rmmm-player', 'true');
-    style.textContent = CSS;
+    style.textContent = CSS; // Certifique-se de que a variável CSS está definida
     document.head.appendChild(style);
   }
   
   // ============ CLASSE DO PLAYER COM GERENCIAMENTO DE INSTÂNCIA ============
   let playerInstance = null;
-  let playerInitialized = false;
   
   class RadioMMMPlayer {
     constructor() {
