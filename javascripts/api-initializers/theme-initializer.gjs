@@ -38,7 +38,7 @@ export default apiInitializer("0.8", (api) => {
       this.volumeSlider = null;
 
       this.audio = new Audio();
-      this.audio.src = '//stream.hospedandosites.com.br/8022/stream';
+      this.audio.src = '//stream.segredin.com/8022/stream';
       this.audio.crossOrigin = 'anonymous';
       this.audio.volume = this.volume;
 
