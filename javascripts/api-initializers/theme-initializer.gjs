@@ -37,8 +37,9 @@ export default apiInitializer("0.8", (api) => {
       this.trackText = null;
       this.volumeSlider = null;
 
+      this.streamUrl = 'https://stream.hospedandosites.com.br/8022/stream';
       this.audio = new Audio();
-      this.audio.src = '//stream.hospedandosites.com.br/8022/stream';
+      this.audio.preload = 'none';
       this.audio.crossOrigin = 'anonymous';
       this.audio.volume = this.volume;
 
@@ -178,6 +179,12 @@ export default apiInitializer("0.8", (api) => {
     async play() {
       try {
         this.setLoading(true);
+
+        if (!this.audio.src || this.audio.src === '' || this.audio.src === window.location.href) {
+          this.audio.src = this.streamUrl;
+          this.audio.load();
+        }
+
         await this.audio.play();
         this.isPlaying = true;
         this.setPlayingState(true);
@@ -189,6 +196,9 @@ export default apiInitializer("0.8", (api) => {
 
     pause() {
       this.audio.pause();
+      this.audio.removeAttribute('src');
+      this.audio.src = '';
+      this.audio.load();
       this.isPlaying = false;
       this.setPlayingState(false);
       if (this.trackText) {
@@ -261,7 +271,9 @@ export default apiInitializer("0.8", (api) => {
 
       if (this.audio) {
         this.audio.pause();
+        this.audio.removeAttribute('src');
         this.audio.src = '';
+        this.audio.load();
       }
 
       if (this.container && this.container.parentNode) {
