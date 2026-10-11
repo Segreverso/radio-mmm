@@ -235,10 +235,10 @@ export default apiInitializer("0.8", (api) => {
     setError() {
       this.setLoading(false);
       if (this.playBtn) {
-        this.playBtn.innerHTML = '<i class="fas fa-exclamation-triangle"></i>';
+        this.playBtn.innerHTML = '<i class="fas fa-pause"></i>';
       }
       if (this.trackText) {
-        this.trackText.textContent = "Erro de conexão";
+        this.trackText.textContent = "Recarregue a página";
       }
       if (this.statusIndicator) {
         this.statusIndicator.style.backgroundColor = '#ff3333';
