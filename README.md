@@ -1,28 +1,28 @@
-# Rádio MMM — Discourse Theme Component
+# Rádio MMM (Discourse) (`radio-mmm`)
 
-## Visão Geral
-**Theme Component** oficial do Discourse (`about.json`, v`0.0.2`) que injeta um player de áudio compacto e persistente diretamente no cabeçalho do fórum **Segredin.com** (`segredin.com`), permitindo aos membros ouvir a **Rádio MMM** ao vivo (`https://stream.hospedandosites.com.br/8022/stream`) enquanto navegam pelos tópicos sem interrupção.
-
-- **Repositórios:**
-  - GitLab (`origin`): `git@gitlab.com:segreverso/radio-mmm.git` (**Público**)
-  - GitHub (`github`): `git@github.com:Segreverso/radio-mmm.git` (**Público**)
-- **Ecossistema:** Segredin + Rádio MMM
-- **Projetos Correlacionados:**
-  - [website-muito-mais-musica](../website-muito-mais-musica/README.md) (Portal institucional da emissora)
-  - [web-player](../web-player/README.md) (Player iframe standalone para outros sites)
-
-> **Correção de Documentação:** Versões anteriores deste README descreviam este repositório como um Cloudflare Worker. Na prática, este repositório é o **Discourse Theme Component**; os Workers da rádio ficam em `web-player/` e `website-muito-mais-musica/`.
+> **Resumo:** Theme Component oficial do Discourse (`about.json`, v0.0.2, API 0.8) que injeta um player de áudio compacto e persistente no cabeçalho do fórum Segredin.com (`segredin.com`). Ele permite que os membros ouçam a Rádio MMM ao vivo (`https://stream.hospedandosites.com.br/8022/stream`) sem interrupção enquanto navegam pelos tópicos. No ecossistema Segredin + Rádio MMM, atua como a integração nativa no fórum, diferenciando-se dos Workers standalone de portal e iframe.
 
 ---
 
-## Principais Funcionalidades
-- **Singleton Persistente no Cabeçalho:** Mantém uma única instância `RadioMMMPlayer` (`new Audio()`) mesmo durante navegações SPA internas do Ember/Discourse (`reconnectToExistingPlayer()`).
-- **Carregamento Sob Demanda (`preload = 'none'`):** O stream de áudio só consome banda quando o usuário clica em Play (commit `3c44735`).
-- **Controles Integrados:** Botão Play/Pause, indicador visual de status (`AO VIVO`), exibição da faixa e slider de volume (`0.0` a `1.0`).
+## 📋 Ficha Técnica
+| Item | Detalhe |
+| :--- | :--- |
+| **Stack** | Discourse Theme Component (API `0.8`), Ember/Glimmer (`.gjs`), SCSS, HTML5 Audio |
+| **Status** | Ativo / Produção (`segredin.com` — `v0.0.2`) |
+| **Ecossistema** | Segredin + Rádio MMM |
+| **Repositório** | GitLab (`origin`): `git@gitlab.com:segreverso/radio-mmm.git` (Público) / GitHub (`github`): `git@github.com:Segreverso/radio-mmm.git` (Público) |
+| **Relacionados** | [website-muito-mais-musica](../website-muito-mais-musica/README.md) (Portal institucional da emissora), [web-player](../web-player/README.md) (Player iframe standalone) |
 
 ---
 
-## Estrutura de Arquivos
+## ✨ Funcionalidades Principais
+- **Singleton Persistente no Cabeçalho:** Mantém uma única instância `RadioMMMPlayer` (`new Audio()`) mesmo durante navegações SPA internas do Ember/Discourse via `reconnectToExistingPlayer()`.
+- **Carregamento Sob Demanda (`preload = 'none'`):** O stream só consome banda quando o usuário clica em Play (commit `3c44735`).
+- **Controles Integrados:** Oferece botão Play/Pause, indicador visual de status (`AO VIVO`), exibição da faixa e controle de volume (`0.0` a `1.0`).
+
+---
+
+## 🗂️ Estrutura do Projeto
 ```text
 radio-mmm/
 ├── .gitignore
@@ -39,12 +39,12 @@ radio-mmm/
 
 ---
 
-## Instalação e Deploy no Discourse
+## 🚀 Como Usar / Deploy
 1. No painel do Discourse, acesse **Admin → Personalizar → Temas → Componentes → Instalar → De um repositório Git**.
 2. Informe a URL pública do componente e vincule aos temas ativos (`Segredin` Dark e Light).
-3. Após alterações, empurre para `origin` (GitLab) e `github` (GitHub) para manter ambos os espelhos públicos atualizados, e clique em **Verificar atualizações** no Admin do Discourse.
+3. Após alterações, envie os commits para `origin` (GitLab) e `github` (GitHub) para manter ambos os espelhos públicos atualizados, e clique em **Verificar atualizações** no Admin do Discourse.
 
 ---
 
-## Documentação e Planejamento
-Consulte os débitos atuais (ex.: ícones FontAwesome/CSS inline, sincronização GitHub) e melhorias em [ROADMAP.md](ROADMAP.md).
+## 🗺️ Planejamento
+Acompanhe o andamento, prioridades e próximos passos no [ROADMAP.md](ROADMAP.md).
